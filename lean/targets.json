@@ -24,6 +24,30 @@
           "value": "该结果将 OEIS A161556 的行多项式等同于这些带权多项式、行和等同于它们在 1 处的值，并把该三角形描述为指数 Riordan 阵，其第一分量为只含偶次幂的级数（每个偶次幂的系数为指数一半的阶乘除以指数的阶乘），第二分量为变量本身。\n\n行恒等式通过把列下标换成行下标减去求和指标的两倍得到。对列，二项恒等式（从列下标加两倍求和指标中选取列下标个元素的二项式系数，乘以求和指标的阶乘再除以该和的阶乘，等于求和指标的阶乘除以列下标的阶乘与两倍求和指标的阶乘之积）将列生成函数化为变量的列下标次幂乘以上述只含偶次幂的级数、再除以列下标的阶乘。"
         }
       },
+      "review": {
+        "boundary_cases": "$j=n$ (gives $T(n,n)=1$) and $j=0$ (gives $a_n(0)$) included; $n=0$ included.",
+        "correspondence": {
+          "conclusion": "$\\sum_{j=0}^nT(n,j)t^j=a_n(t)$ for every $n$ (so the row sum is $a_n(1)$), and $\\sum_{n\\geq j}T(n,j)z^n/n!=z^jB(z)/j!$ for every $j$.",
+          "correspondence": "The row identity `∑_{j=0}^n C(T n j) X^j = aPoly n` in ℚ[X] is the displayed identity ∑ T(n,j)t^j = a_n(t), and the row-sum statement a_n(1) follows from it. The column statement `mk (n ↦ T(n,j)/n!) = C(1/j!) X^j Bser` holds for all j. Here `Bser` has coefficient (m/2)!/m! at even m and 0 at odd m, which is exactly B(z) = ∑ k! z^{2k}/(2k)!. So it matches 'column EGF is z^j B(z)/j!'. The ℕ subtraction n-j is guarded by j ≤ n.",
+          "definitions": "$T(n,j)=\\binom nj((n-j)/2)!$ if $n-j$ is even, $0$ if odd, for $0\\leq j\\leq n$ (the A161556 triangle). $a_n(t)=\\sum_{k}\\binom n{2k}k!t^{n-2k}$. $B(z)=\\sum_{k\\geq0}k!z^{2k}/(2k)!$ as a formal power series.",
+          "hypotheses": "None beyond the definitions.",
+          "reviewer": "site-review-O22tyhlmcZNZM1UaL0Sq5A19WY1QtT8fu91cfJq2XnQ",
+          "scope": "Original curated target direct-4c8385a4c06c538ec40ac18d / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $T(n,j)=\\binom nj\\bigl(\\tfrac{n-j}2\\bigr)!$ if $n-j$ is even and $T(n,j)=0$ if $n-j$ is odd, for $0\\le j\\le n$. Then $\\sum_{j=0}^nT(n,j)t^j=a_n(t)$ for every $n$ (so the row sum is $a_n(1)$), and for every $j$ the column exponential generating function is $\\sum_{n\\ge j}T(n,j)z^n/n!=z^jB(z)/j!$, where $B(z)=\\sum_{k\\ge0}k!z^{2k}/(2k)!$ as a formal power series."
+        },
+        "dependencies": "Reindexing $j=n-2k$ and the binomial identity $\\binom{j+2k}{j}k!/(j+2k)!=k!/(j!(2k)!)$.",
+        "domains": "$n,j\\in\\mathbb N$ with $0\\le j\\le n$; $t$ a polynomial indeterminate; $z$ a formal variable (coefficients in $\\mathbb Q$).",
+        "evidence": {
+          "audit_sha256": "68b561ffe504b2c34b1d8f795bfef097cad654e3a650c53170b69fc36f233a0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "442df7a9a73577ad8b1a758efe17433660bbdeae3409291f541647e3b53d3e5f"
+        },
+        "nonvacuity": "Holds for every $n,j$; e.g. $n=2$: $T(2,0)=1,T(2,1)=0,T(2,2)=1$ gives $t^2+1=a_2(t)$.",
+        "preparer": "site-publication-5aa3028e0213b493dde314e3ad23777caf62fdce",
+        "reviewer": "site-review-O22tyhlmcZNZM1UaL0Sq5A19WY1QtT8fu91cfJq2XnQ",
+        "source_sha256": "1002fc1ac396a7de995803c620ce66b0ac1d35c0abff3bbc5ed669b9ea6b7f03",
+        "target_digest": "60ba2a35e995eeb1f39acc4511dd95e8ac390b6a1ab07df8267cd67db6897146"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "5aa3028e0213b493dde314e3ad23777caf62fdce",
         "sha256": "1002fc1ac396a7de995803c620ce66b0ac1d35c0abff3bbc5ed669b9ea6b7f03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60ba2a35e995eeb1f39acc4511dd95e8ac390b6a1ab07df8267cd67db6897146"
     }
   }
