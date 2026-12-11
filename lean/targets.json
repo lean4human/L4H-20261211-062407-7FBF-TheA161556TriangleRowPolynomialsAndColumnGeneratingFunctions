@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062407-7FBF-TheA161556TriangleRowPolynomialsAndColumnGeneratingFunctions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,j)=\\binom nj\\bigl(\\tfrac{n-j}2\\bigr)!$ if $n-j$ is even and $T(n,j)=0$ if $n-j$ is odd, for $0\\le j\\le n$. Then $\\sum_{j=0}^nT(n,j)t^j=a_n(t)$ for every $n$ (so the row sum is $a_n(1)$), and for every $j$ the column exponential generating function is $\\sum_{n\\ge j}T(n,j)z^n/n!=z^jB(z)/j!$, where $B(z)=\\sum_{k\\ge0}k!z^{2k}/(2k)!$ as a formal power series.",
+          "title": "The A161556 triangle: row polynomials and column generating functions",
+          "value": "It identifies the row polynomials of OEIS A161556 with the weighted polynomials and its row sums with their values at one, and describes the triangle as the exponential Riordan array whose first component is the even power series whose coefficient of each even power is the factorial of half the exponent divided by the factorial of the exponent, and whose second component is the variable itself.\n\nThe row identity follows by reindexing the column index as the row index minus twice the summation index. For the columns, the binomial identity stating that the binomial coefficient choosing the column index from the column index plus twice the summation index, multiplied by the factorial of the summation index and divided by the factorial of that sum, equals the factorial of the summation index divided by the product of the factorial of the column index and the factorial of twice the summation index, turns the column generating function into the variable raised to the column index, times this even power series, divided by the factorial of the column index."
+        },
+        "zh": {
+          "statement": "对 $0\\le j\\le n$，令 $T(n,j)=\\binom nj\\bigl(\\tfrac{n-j}2\\bigr)!$（当 $n-j$ 为偶数），$T(n,j)=0$（当 $n-j$ 为奇数）。则对每个 $n$ 有 $\\sum_{j=0}^nT(n,j)t^j=a_n(t)$（故行和为 $a_n(1)$），且对每个 $j$，第 $j$ 列的指数生成函数为 $\\sum_{n\\ge j}T(n,j)z^n/n!=z^jB(z)/j!$，其中 $B(z)=\\sum_{k\\ge0}k!z^{2k}/(2k)!$ 为形式幂级数。",
+          "title": "A161556 三角形：行多项式与列生成函数",
+          "value": "该结果将 OEIS A161556 的行多项式等同于这些带权多项式、行和等同于它们在 1 处的值，并把该三角形描述为指数 Riordan 阵，其第一分量为只含偶次幂的级数（每个偶次幂的系数为指数一半的阶乘除以指数的阶乘），第二分量为变量本身。\n\n行恒等式通过把列下标换成行下标减去求和指标的两倍得到。对列，二项恒等式（从列下标加两倍求和指标中选取列下标个元素的二项式系数，乘以求和指标的阶乘再除以该和的阶乘，等于求和指标的阶乘除以列下标的阶乘与两倍求和指标的阶乘之积）将列生成函数化为变量的列下标次幂乘以上述只含偶次幂的级数、再除以列下标的阶乘。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 195–202, 117",
+        "path": "README.md",
+        "prior_credit": "Proved by Ma and Zhang; the triangle and its row-sum comments are recorded in OEIS A161556 and A084261 by Paul Barry.",
+        "revision": "5aa3028e0213b493dde314e3ad23777caf62fdce",
+        "sha256": "1002fc1ac396a7de995803c620ce66b0ac1d35c0abff3bbc5ed669b9ea6b7f03"
+      },
+      "state": "preparing",
+      "target_digest": "60ba2a35e995eeb1f39acc4511dd95e8ac390b6a1ab07df8267cd67db6897146"
+    }
+  }
 }
