@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(n,j)=\\binom nj\\bigl(\\tfrac{n-j}2\\bigr)!$ if $n-j$ is even and $T(n,j)=0$ if $n-j$ is odd, for $0\\le j\\le n$. Then $\\sum_{j=0}^nT(n,j)t^j=a_n(t)$ for every $n$ (so the row sum is $a_n(1)$), and for every $j$ the column exponential generating function is $\\sum_{n\\ge j}T(n,j)z^n/n!=z^jB(z)/j!$, where $B(z)=\\sum_{k\\ge0}k!z^{2k}/(2k)!$ as a formal power series.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Polynomial\n\n-- Source definition (eq:polynomial): a_n(t) = ∑_{k=0}^{⌊n/2⌋} binom(n,2k) k! t^{n-2k}\nnoncomputable def aPoly (n : ℕ) : ℚ[X] :=\n  ∑ k ∈ Finset.range (n / 2 + 1),\n    C ((Nat.choose n (2 * k) * Nat.factorial k : ℕ) : ℚ) * X ^ (n - 2 * k)\n\n-- Source Corollary (cor:triangle): T(n,j) = binom(n,j) ((n-j)/2)! if n-j even, 0 if odd\n-- (for 0 ≤ j ≤ n; we set T(n,j) = 0 for j > n, outside the array).\ndef triT (n j : ℕ) : ℚ :=\n  if j ≤ n ∧ Even (n - j) then ((Nat.choose n j * Nat.factorial ((n - j) / 2) : ℕ) : ℚ) else 0\n\n-- Source (eq:egf): B(z) = ∑_{k≥0} k! z^{2k} / (2k)!, as a formal power series.\nnoncomputable def Bser : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    if Even m then (Nat.factorial (m / 2) : ℚ) / (Nat.factorial m : ℚ) else 0\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, ∑ j ∈ Finset.range (n + 1), C (triT n j) * X ^ j = aPoly n) ∧\n  (∀ j : ℕ,\n    PowerSeries.mk (fun n => triT n j / (Nat.factorial n : ℚ)) =\n      PowerSeries.C (1 / (Nat.factorial j : ℚ)) * PowerSeries.X ^ j * Bser)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5aa3028e0213b493dde314e3ad23777caf62fdce",
+  "reading": {
+    "en": {
+      "contribution": "The row identity follows by reindexing the column index as the row index minus twice the summation index. For the columns, the binomial identity stating that the binomial coefficient choosing the column index from the column index plus twice the summation index, multiplied by the factorial of the summation index and divided by the factorial of that sum, equals the factorial of the summation index divided by the product of the factorial of the column index and the factorial of twice the summation index, turns the column generating function into the variable raised to the column index, times this even power series, divided by the factorial of the column index.",
+      "credit": "Proved by Ma and Zhang; the triangle and its row-sum comments are recorded in OEIS A161556 and A084261 by Paul Barry.",
+      "motivation": "It identifies the row polynomials of OEIS A161556 with the weighted polynomials and its row sums with their values at one, and describes the triangle as the exponential Riordan array whose first component is the even power series whose coefficient of each even power is the factorial of half the exponent divided by the factorial of the exponent, and whose second component is the variable itself.",
+      "statement": "Let $T(n,j)=\\binom nj\\bigl(\\tfrac{n-j}2\\bigr)!$ if $n-j$ is even and $T(n,j)=0$ if $n-j$ is odd, for $0\\le j\\le n$. Then $\\sum_{j=0}^nT(n,j)t^j=a_n(t)$ for every $n$ (so the row sum is $a_n(1)$), and for every $j$ the column exponential generating function is $\\sum_{n\\ge j}T(n,j)z^n/n!=z^jB(z)/j!$, where $B(z)=\\sum_{k\\ge0}k!z^{2k}/(2k)!$ as a formal power series.",
+      "title": "The A161556 triangle: row polynomials and column generating functions"
+    },
+    "zh": {
+      "contribution": "行恒等式通过把列下标换成行下标减去求和指标的两倍得到。对列，二项恒等式（从列下标加两倍求和指标中选取列下标个元素的二项式系数，乘以求和指标的阶乘再除以该和的阶乘，等于求和指标的阶乘除以列下标的阶乘与两倍求和指标的阶乘之积）将列生成函数化为变量的列下标次幂乘以上述只含偶次幂的级数、再除以列下标的阶乘。",
+      "credit": "由 Ma 与 Zhang 证明；该三角形及其行和注记由 Paul Barry 记录于 OEIS A161556 与 A084261。",
+      "motivation": "该结果将 OEIS A161556 的行多项式等同于这些带权多项式、行和等同于它们在 1 处的值，并把该三角形描述为指数 Riordan 阵，其第一分量为只含偶次幂的级数（每个偶次幂的系数为指数一半的阶乘除以指数的阶乘），第二分量为变量本身。",
+      "statement": "对 $0\\le j\\le n$，令 $T(n,j)=\\binom nj\\bigl(\\tfrac{n-j}2\\bigr)!$（当 $n-j$ 为偶数），$T(n,j)=0$（当 $n-j$ 为奇数）。则对每个 $n$ 有 $\\sum_{j=0}^nT(n,j)t^j=a_n(t)$（故行和为 $a_n(1)$），且对每个 $j$，第 $j$ 列的指数生成函数为 $\\sum_{n\\ge j}T(n,j)z^n/n!=z^jB(z)/j!$，其中 $B(z)=\\sum_{k\\ge0}k!z^{2k}/(2k)!$ 为形式幂级数。",
+      "title": "A161556 三角形：行多项式与列生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062407-7FBF-TheA161556TriangleRowPolynomialsAndColumnGeneratingFunctions",
+  "review_scope": {
+    "boundary_cases": "$j=n$ (gives $T(n,n)=1$) and $j=0$ (gives $a_n(0)$) included; $n=0$ included.",
+    "correspondence": {
+      "conclusion": "$\\sum_{j=0}^nT(n,j)t^j=a_n(t)$ for every $n$ (so the row sum is $a_n(1)$), and $\\sum_{n\\geq j}T(n,j)z^n/n!=z^jB(z)/j!$ for every $j$.",
+      "correspondence": "The row identity `∑_{j=0}^n C(T n j) X^j = aPoly n` in ℚ[X] is the displayed identity ∑ T(n,j)t^j = a_n(t), and the row-sum statement a_n(1) follows from it. The column statement `mk (n ↦ T(n,j)/n!) = C(1/j!) X^j Bser` holds for all j. Here `Bser` has coefficient (m/2)!/m! at even m and 0 at odd m, which is exactly B(z) = ∑ k! z^{2k}/(2k)!. So it matches 'column EGF is z^j B(z)/j!'. The ℕ subtraction n-j is guarded by j ≤ n.",
+      "definitions": "$T(n,j)=\\binom nj((n-j)/2)!$ if $n-j$ is even, $0$ if odd, for $0\\leq j\\leq n$ (the A161556 triangle). $a_n(t)=\\sum_{k}\\binom n{2k}k!t^{n-2k}$. $B(z)=\\sum_{k\\geq0}k!z^{2k}/(2k)!$ as a formal power series.",
+      "hypotheses": "None beyond the definitions.",
+      "reviewer": "site-review-O22tyhlmcZNZM1UaL0Sq5A19WY1QtT8fu91cfJq2XnQ",
+      "scope": "Original curated target direct-4c8385a4c06c538ec40ac18d / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $T(n,j)=\\binom nj\\bigl(\\tfrac{n-j}2\\bigr)!$ if $n-j$ is even and $T(n,j)=0$ if $n-j$ is odd, for $0\\le j\\le n$. Then $\\sum_{j=0}^nT(n,j)t^j=a_n(t)$ for every $n$ (so the row sum is $a_n(1)$), and for every $j$ the column exponential generating function is $\\sum_{n\\ge j}T(n,j)z^n/n!=z^jB(z)/j!$, where $B(z)=\\sum_{k\\ge0}k!z^{2k}/(2k)!$ as a formal power series."
+    },
+    "dependencies": "Reindexing $j=n-2k$ and the binomial identity $\\binom{j+2k}{j}k!/(j+2k)!=k!/(j!(2k)!)$.",
+    "domains": "$n,j\\in\\mathbb N$ with $0\\le j\\le n$; $t$ a polynomial indeterminate; $z$ a formal variable (coefficients in $\\mathbb Q$).",
+    "nonvacuity": "Holds for every $n,j$; e.g. $n=2$: $T(2,0)=1,T(2,1)=0,T(2,2)=1$ gives $t^2+1=a_2(t)$.",
+    "preparer": "site-publication-5aa3028e0213b493dde314e3ad23777caf62fdce",
+    "reviewer": "site-review-O22tyhlmcZNZM1UaL0Sq5A19WY1QtT8fu91cfJq2XnQ",
+    "source_sha256": "1002fc1ac396a7de995803c620ce66b0ac1d35c0abff3bbc5ed669b9ea6b7f03",
+    "target_digest": "60ba2a35e995eeb1f39acc4511dd95e8ac390b6a1ab07df8267cd67db6897146"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 195–202, 117",
+    "path": "README.md",
+    "prior_credit": "Proved by Ma and Zhang; the triangle and its row-sum comments are recorded in OEIS A161556 and A084261 by Paul Barry.",
+    "revision": "5aa3028e0213b493dde314e3ad23777caf62fdce",
+    "sha256": "1002fc1ac396a7de995803c620ce66b0ac1d35c0abff3bbc5ed669b9ea6b7f03"
+  },
+  "source_digest": "1002fc1ac396a7de995803c620ce66b0ac1d35c0abff3bbc5ed669b9ea6b7f03",
+  "sources": {
+    "README.md": {
+      "sha256": "1002fc1ac396a7de995803c620ce66b0ac1d35c0abff3bbc5ed669b9ea6b7f03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n-- Source definition (eq:polynomial): a_n(t) = ∑_{k=0}^{⌊n/2⌋} binom(n,2k) k! t^{n-2k}\nnoncomputable def aPoly (n : ℕ) : ℚ[X] :=\n  ∑ k ∈ Finset.range (n / 2 + 1),\n    C ((Nat.choose n (2 * k) * Nat.factorial k : ℕ) : ℚ) * X ^ (n - 2 * k)\n\n-- Source Corollary (cor:triangle): T(n,j) = binom(n,j) ((n-j)/2)! if n-j even, 0 if odd\n-- (for 0 ≤ j ≤ n; we set T(n,j) = 0 for j > n, outside the array).\ndef triT (n j : ℕ) : ℚ :=\n  if j ≤ n ∧ Even (n - j) then ((Nat.choose n j * Nat.factorial ((n - j) / 2) : ℕ) : ℚ) else 0\n\n-- Source (eq:egf): B(z) = ∑_{k≥0} k! z^{2k} / (2k)!, as a formal power series.\nnoncomputable def Bser : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    if Even m then (Nat.factorial (m / 2) : ℚ) / (Nat.factorial m : ℚ) else 0\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, ∑ j ∈ Finset.range (n + 1), C (triT n j) * X ^ j = aPoly n) ∧\n  (∀ j : ℕ,\n    PowerSeries.mk (fun n => triT n j / (Nat.factorial n : ℚ)) =\n      PowerSeries.C (1 / (Nat.factorial j : ℚ)) * PowerSeries.X ^ j * Bser)\n",
+    "state": "preparing",
+    "target_digest": "60ba2a35e995eeb1f39acc4511dd95e8ac390b6a1ab07df8267cd67db6897146"
+  },
+  "target_id": "proposition"
+}
